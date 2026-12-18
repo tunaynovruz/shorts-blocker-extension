@@ -68,6 +68,7 @@
   const ELEMENT_ATTRS = [POST, IMG, ROT, ID, GONE, COVER];
   const ON = 'data-sb-fx-on';     // on <html>: effects are showing (removed while typing)
   const TOKENS = 'data-sb-fx';    // on <html>: names of the active effects
+  const LANG = 'data-sb-lang';    // on <html>: language of the "Back to work" cover (CSS picks the text)
 
   const root = document.documentElement;
   const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return Math.abs(h); };
@@ -272,7 +273,8 @@
     const n = document.createElement('div');
     n.setAttribute('data-sb', 'fx-note');
     n.setAttribute('role', 'status');
-    n.textContent = 'Scrolling paused';
+    n.textContent = noteText();
+    n.lang = pageLang();
     lock.note = n;
     root.append(n);
   }
@@ -420,6 +422,15 @@
     dropSheet();
     root.removeAttribute(ON);
     root.removeAttribute(TOKENS);
+    root.removeAttribute(LANG);
+  }
+
+  // Language of our own texts: the cover (a CSS attribute) and the "Scrolling paused" note.
+  const pageLang = () => { try { return SB.page.lang(); } catch (e) { return 'en'; } };
+  const noteText = () => { try { return SB.page.t('page.note'); } catch (e) { return 'Scrolling paused'; } };
+  function refreshLang() {
+    if (root.hasAttribute(TOKENS)) root.setAttribute(LANG, pageLang());   // only while effects are active
+    if (lock.note) { lock.note.textContent = noteText(); lock.note.lang = pageLang(); }
   }
 
   function refresh() {
@@ -434,6 +445,7 @@
     active = next;
     if (active.join() !== before) changedAt = Date.now();
     root.setAttribute(TOKENS, active.join(' '));
+    root.setAttribute(LANG, pageLang());
     root.setAttribute(ON, '');
     for (const name of active) byName[name].apply(ctx);
     observe(true);
@@ -498,6 +510,10 @@
     } else {
       enabled = true;
     }
+    try {
+      unsubs.push(SB.page.onChange(refreshLang));
+      SB.page.ready().then(() => { if (started) refreshLang(); });
+    } catch (e) { /* the language stays English */ }
     if (SB.nudge && typeof SB.nudge.onState === 'function') unsubs.push(SB.nudge.onState(onState));
     // Heartbeats (so onState) stop on some pages, so notice navigation ourselves:
     // YouTube's own event, back/forward, and a cheap URL check once a second.

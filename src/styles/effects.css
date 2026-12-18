@@ -69,6 +69,11 @@ html[data-sb-fx-on][data-sb-fx~="cover"] [data-sb-fx-cover]::after {
   pointer-events: none; /* links under the cover stay clickable */
 }
 
+/* The cover text follows html[data-sb-lang], which the script sets only while effects are active. */
+html[data-sb-fx-on][data-sb-fx~="cover"][data-sb-lang="az"] [data-sb-fx-cover]::after {
+  content: "İşə qayıt";
+}
+
 /* ---------- shuffle rules are written to an adopted style sheet by effects.js ---------- */
 
 /* ---------- short transitions only ---------- */

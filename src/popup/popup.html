@@ -8,29 +8,37 @@
 </head>
 <body>
   <main>
-    <h1>Shorts Blocker</h1>
+    <header class="head">
+      <h1 data-i18n="ui.title">Shorts Blocker</h1>
+      <div id="lang" class="lang" role="group" data-i18n-aria="ui.language" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="az" lang="az" aria-label="Azərbaycanca" aria-pressed="false">AZ</button>
+      </div>
+    </header>
 
-    <section id="today" class="today" aria-label="Today" hidden>
-      <p class="today-total">Today: <strong id="today-total">0 min</strong></p>
-      <p class="today-left">Questionnaires left: <strong id="today-left">3</strong></p>
+    <section id="today" class="today" hidden>
+      <p class="today-total"><span data-i18n="ui.today">Today</span>: <strong id="today-total">0 min</strong></p>
+      <p class="today-left"><span data-i18n="ui.left">Questionnaires left</span>: <strong id="today-left">3</strong></p>
     </section>
 
-    <ul id="sites" class="sites" aria-label="Sites to block" hidden></ul>
-    <section id="extras" class="extras" aria-label="Page effects" hidden>
-      <label class="site">
-        <span class="site-text">
-          <span class="site-name">Mess with the page</span>
-          <span class="site-desc">Random effects when you ignore the reminder</span>
-        </span>
-        <input type="checkbox" id="effects-switch" class="switch" role="switch">
-      </label>
+    <section id="pending" class="pending" hidden>
+      <p id="pending-text"></p>
+      <button type="button" id="pending-cancel" data-i18n="ui.cancel">Cancel</button>
     </section>
-    <p id="loading" class="note">Loading…</p>
+
+    <ul id="sites" class="sites" hidden></ul>
+    <p id="loading" class="note" data-i18n="ui.loading">Loading…</p>
 
     <p id="error" class="error" role="status" aria-live="polite"></p>
-    <p class="note">Changes apply right away.</p>
+
+    <footer class="foot">
+      <a href="#" id="open-settings" class="quiet-link" data-i18n="ui.settings">Settings</a>
+    </footer>
   </main>
+  <script src="../lib/lock.js"></script>
   <script src="../lib/storage.js"></script>
+  <script src="../lib/i18n.js"></script>
+  <script src="../i18n/ui.js"></script>
   <script src="../lib/timer.js"></script>
   <script src="popup.js"></script>
 </body>

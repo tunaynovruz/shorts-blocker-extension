@@ -1,7 +1,7 @@
 // Service worker: owns the daily usage state (chrome.storage.local key "usage").
 // Content scripts only send heartbeats and choices. They never write usage.
 // No alarms: heartbeats drive everything and timer.normalize handles midnight and restarts.
-importScripts('/src/lib/storage.js', '/src/lib/timer.js', '/src/lib/escalation.js');
+importScripts('/src/lib/lock.js', '/src/lib/storage.js', '/src/lib/timer.js', '/src/lib/escalation.js');
 
 (() => {
   const { SB } = globalThis;

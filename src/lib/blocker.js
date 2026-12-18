@@ -10,6 +10,9 @@
 
   const safe = (fn, fallback) => { try { return fn(); } catch { return fallback; } };
   const alive = () => safe(() => !!chrome.runtime.id, false);
+  // Texts and language of our own elements. Falls back to English if the i18n layer is unavailable.
+  const tr = (key, fallback) => safe(() => SB.page.t(key), fallback);
+  const pageLang = () => safe(() => SB.page.lang(), 'en');
   const isMedia = (el) => el && (el.localName === 'video' || el.localName === 'audio');
 
   function start(config) {
@@ -126,7 +129,8 @@
       const el = document.createElement('div');
       el.className = 'sb-placeholder';
       el.setAttribute('data-sb', 'placeholder');
-      el.textContent = 'Video blocked';
+      el.textContent = tr('page.placeholder', 'Video blocked');
+      el.lang = pageLang();
       return el;
     }
 
@@ -263,6 +267,22 @@
       if (overlay && overlay.isConnected) overlay.focus({ preventScroll: true });
     }
 
+    // The overlay appears before the stored language is known, and the language can change later.
+    function refreshTexts() {
+      const lang = pageLang();
+      if (overlay) {
+        const [h, p, a] = overlay.children;
+        h.textContent = tr('page.blocked.title', 'Blocked');
+        p.textContent = tr('page.blocked.text', 'This page is blocked. Go back to what you were doing.');
+        a.textContent = tr('page.blocked.home', 'Go to the home page');
+        overlay.lang = lang;
+      }
+      for (const holder of holders.values()) {
+        holder.placeholder.textContent = tr('page.placeholder', 'Video blocked');
+        holder.placeholder.lang = lang;
+      }
+    }
+
     function showOverlay() {
       if (overlay && overlay.isConnected) return;
       if (!overlay) {
@@ -275,13 +295,11 @@
         overlay.tabIndex = -1;
         const h = document.createElement('h1');
         h.id = 'sb-overlay-title';
-        h.textContent = 'Blocked';
         const p = document.createElement('p');
-        p.textContent = 'This page is blocked. Go back to what you were doing.';
         const a = document.createElement('a');
         a.href = config.homeUrl;
-        a.textContent = 'Go to the home page';
         overlay.append(h, p, a);
+        refreshTexts();
       }
       document.documentElement.appendChild(overlay);
       document.documentElement.setAttribute('data-sb-locked', '');
@@ -442,6 +460,8 @@
     safe(enable);
     let gotChange = false;
     safe(() => SB.storage.onSettingsChanged((s) => { gotChange = true; safe(() => apply(s)); }));
+    safe(() => SB.page.ready().then(() => safe(refreshTexts)));
+    safe(() => SB.page.onChange(() => safe(refreshTexts)));
     safe(() => SB.storage.getSettings()
       .then((s) => { if (!gotChange) apply(s); })
       .catch(() => {}));

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Shorts Blocker settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main>
+    <header class="head">
+      <h1 data-i18n="ui.settingsTitle">Shorts Blocker settings</h1>
+      <div id="lang" class="lang" role="group" data-i18n-aria="ui.language" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="az" lang="az" aria-label="Azərbaycanca" aria-pressed="false">AZ</button>
+      </div>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="error" class="error" role="alert"></p>
+
+    <section id="view-wait" class="panel" aria-labelledby="wait-title" hidden>
+      <h2 id="wait-title" tabindex="-1" data-i18n="ui.wait.title">Waiting period</h2>
+      <p id="wait-body"></p>
+      <p class="muted" data-i18n="ui.wait.note">You can close this tab and come back when the wait is over.</p>
+      <div class="actions">
+        <button type="button" id="wait-cancel" class="primary" data-i18n="ui.cancelKeep">Cancel, keep it on</button>
+      </div>
+    </section>
+
+    <section id="view-confirm" class="panel" aria-labelledby="confirm-title" hidden>
+      <h2 id="confirm-title" tabindex="-1"></h2>
+      <p id="confirm-left"></p>
+      <p class="muted" data-i18n="ui.confirm.note">Nothing happens unless you press the button.</p>
+      <div class="actions">
+        <button type="button" id="confirm-no" class="primary" data-i18n="ui.noKeepOn">No, keep it on</button>
+        <button type="button" id="confirm-yes" data-i18n="ui.yesOff">Yes, turn it off</button>
+      </div>
+    </section>
+
+    <section id="view-expired" class="panel" aria-labelledby="expired-title" hidden>
+      <h2 id="expired-title" tabindex="-1" data-i18n="ui.expired.title">The request expired</h2>
+      <p id="expired-body"></p>
+      <div class="actions">
+        <button type="button" id="expired-ok" class="primary" data-i18n="ui.ok">OK</button>
+      </div>
+    </section>
+
+    <section id="view-intro" class="panel" aria-labelledby="intro-title" hidden>
+      <h2 id="intro-title" tabindex="-1"></h2>
+      <p data-i18n="ui.intro.lead">Turning this off takes effort, on purpose. Here is what will happen:</p>
+      <ol id="intro-steps" class="steps"></ol>
+      <div class="actions">
+        <button type="button" id="intro-keep" class="primary" data-i18n="ui.keepOn">Keep it on</button>
+        <button type="button" id="intro-continue" data-i18n="ui.continue">Continue</button>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="panel" aria-labelledby="quiz-title" hidden>
+      <h2 id="quiz-title" tabindex="-1"></h2>
+      <div id="quiz-body"></div>
+      <p id="quiz-hint" class="muted"></p>
+      <div class="actions">
+        <button type="button" id="quiz-cancel" data-i18n="ui.cancel">Cancel</button>
+        <span id="quiz-wait" class="wait" aria-hidden="true"></span>
+        <button type="button" id="quiz-next" class="primary" aria-disabled="true" aria-describedby="quiz-hint"></button>
+      </div>
+      <p class="muted small" data-i18n="ui.quiz.note">The timer only runs while this tab is open and in focus. Leaving this page starts over.</p>
+    </section>
+
+    <section id="view-list" aria-labelledby="sites-heading">
+      <h2 id="sites-heading" data-i18n="ui.sitesHeading">Sites</h2>
+      <p id="loading" class="muted" data-i18n="ui.loading">Loading…</p>
+      <ul id="targets" class="targets" hidden></ul>
+    </section>
+
+    <p class="note" data-i18n="ui.note">You can always remove or disable this extension in chrome://extensions.</p>
+  </main>
+  <script src="../lib/lock.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/i18n.js"></script>
+  <script src="../i18n/ui.js"></script>
+  <script src="../lib/timer.js"></script>
+  <script src="../lib/questions.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

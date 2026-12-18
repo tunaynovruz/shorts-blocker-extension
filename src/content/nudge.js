@@ -54,12 +54,8 @@
     return e;
   }
 
-  function plural(n, word) { return `${n} ${word}${n === 1 ? '' : 's'}`; }
-  function formatTotal(ms) {
-    const m = Math.floor(ms / 60000);
-    if (m < 60) return plural(m, 'minute');
-    return `${plural(Math.floor(m / 60), 'hour')} ${plural(m % 60, 'minute')}`;
-  }
+  // Texts come from src/i18n/page.js. An open popup uses ui.lang, so a questionnaire keeps its language.
+  const tt = (key, params) => SB.page.t(key, params, ui ? ui.lang : undefined);
 
   function deepActive() {
     let a = document.activeElement;
@@ -244,7 +240,7 @@
       style.textContent = CSS;
       shadow.append(style);
     }
-    const root = el('div', { class: 'root' });
+    const root = el('div', { class: 'root', lang: SB.page.lang() });
     shadow.append(root);
     return { host, shadow, root };
   }
@@ -254,7 +250,7 @@
     const dialog = el('dialog', { class: 'dialog', tabindex: '-1' });
     root.append(dialog);
     ui = {
-      host, shadow, dialog, view: 'nudge', prevFocus: deepActive(), timer: 0, onInput: null, pending: false,
+      host, shadow, root, dialog, view: 'nudge', lang: SB.page.lang(), msgRandom: Math.random(), prevFocus: deepActive(), timer: 0, onInput: null, pending: false,
       closing: false, seen: new Set(), watch: 0, refocus: [], raises: 0,
     };
     // Escape (and Chrome's second Escape) must not close it. If it still closes, open it again.
@@ -317,6 +313,7 @@
     clearInterval(ui.timer);
     ui.view = view;
     ui.onInput = null;
+    ui.root.lang = ui.lang;
     ui.dialog.setAttribute('aria-labelledby', title.id);
     ui.dialog.replaceChildren(title, ...content);
   }
@@ -332,22 +329,23 @@
     ui.pending = true;
     const r = await send(message);
     if (ui) ui.pending = false;
-    if (!r) showError('Could not reach the extension. Try again.');
+    if (!r) showError(tt('page.error.reach'));
     return r;
   }
 
   function showNudge() {
     const s = state;
-    const title = el('h2', { id: 'sb-title', text: 'Go back to work' });
-    const total = el('p', { id: 'sb-desc', text: `Today so far: ${formatTotal(s.totalMs)} on these sites.` });
-    const message = el('p', { text: SB.questions.pickMessage(Math.random, s.totalMs) });
+    ui.lang = SB.page.lang();   // the popup follows the language; only the questionnaire keeps its own
+    const title = el('h2', { id: 'sb-title', text: tt('page.nudge.title') });
+    const total = el('p', { id: 'sb-desc', text: tt('page.nudge.total', { time: SB.page.duration(s.totalMs, ui.lang) }) });
+    const message = el('p', { text: SB.questions.pickMessage(() => ui.msgRandom, s.totalMs, ui.lang) });
 
-    const leave = el('button', { class: 'primary', type: 'button', text: 'Leave', onclick: onLeave });
-    const dismiss = el('button', { type: 'button', text: 'Dismiss', onclick: onDismiss });
+    const leave = el('button', { class: 'primary', type: 'button', text: tt('page.nudge.leave'), onclick: onLeave });
+    const dismiss = el('button', { type: 'button', text: tt('page.nudge.dismiss'), onclick: onDismiss });
     const canEarn = s.canEarn && s.questionnairesLeft > 0;
     const earn = el('button', {
       type: 'button',
-      text: `Earn 3 minutes (${s.questionnairesLeft} left)`,
+      text: tt('page.nudge.earn', { n: s.questionnairesLeft }),
       'aria-disabled': canEarn ? false : 'true',
       'aria-describedby': canEarn ? false : 'sb-earn-note',
       onclick: () => { if (canEarn) showQuiz(); },
@@ -355,7 +353,7 @@
     const actions = el('div', { class: 'actions' }, leave, dismiss, earn);
     const note = canEarn ? null : el('p', {
       id: 'sb-earn-note', class: 'muted',
-      text: s.questionnairesLeft > 0 ? 'Extra time is not available right now.' : 'No questionnaires left today. They reset at midnight.',
+      text: tt(s.questionnairesLeft > 0 ? 'page.nudge.earnUnavailable' : 'page.nudge.noneLeft'),
     });
     const error = el('p', { id: 'sb-error', class: 'error', role: 'alert' });
     setView('nudge', title, total, message, actions, ...(note ? [note] : []), error);
@@ -376,14 +374,17 @@
   // ---------- questionnaire ----------
   function missingHint(q, answer) {
     const a = answer.trim();
-    if (q.type === 'choice') return 'Choose one option.';
-    if (q.type === 'copy') return 'Type the sentence exactly as shown.';
-    if (a.length < q.minLength) return `Write at least ${q.minLength} characters (${a.length} so far).`;
-    return 'Write a real answer, not one repeated character.';
+    if (q.type === 'choice') return tt('page.hint.choice');
+    if (q.type === 'copy') return tt('page.hint.copy');
+    if (a.length < q.minLength) return tt('page.hint.short', { min: q.minLength, n: a.length });
+    return tt('page.hint.real');
   }
 
   function showQuiz() {
-    const questions = SB.questions.pick({ count: cfg.questions, random: Math.random, totalMs: state.totalMs });
+    ui.lang = SB.page.lang();   // fixed until the questionnaire closes, so nothing typed changes under the user
+    const questions = SB.questions.pick({
+      count: cfg.questions, random: Math.random, totalMs: state.totalMs, lang: ui.lang, purpose: 'earn',
+    });
     if (!questions.length) return;
     showQuestion(questions, 0);
   }
@@ -397,7 +398,7 @@
   function showQuestion(questions, index) {
     const q = questions[index];
     const last = index === questions.length - 1;
-    const title = el('h2', { id: 'sb-title', text: `Question ${index + 1} of ${questions.length}` });
+    const title = el('h2', { id: 'sb-title', text: tt('page.quiz.counter', { i: index + 1, n: questions.length }) });
     let body;
     let read;
     if (q.type === 'choice') {
@@ -420,10 +421,10 @@
     const hint = el('p', { id: 'sb-hint', class: 'muted' });
     const wait = el('span', { class: 'wait', 'aria-hidden': 'true' });
     const next = el('button', {
-      class: 'primary', type: 'button', text: last ? 'Finish' : 'Next', 'aria-disabled': 'true', 'aria-describedby': 'sb-hint',
+      class: 'primary', type: 'button', text: tt(last ? 'page.quiz.finish' : 'page.quiz.next'), 'aria-disabled': 'true', 'aria-describedby': 'sb-hint',
       onclick: () => { if (canNext()) advance(); },
     });
-    const cancel = el('button', { type: 'button', text: 'Cancel', onclick: backToNudge });
+    const cancel = el('button', { type: 'button', text: tt('page.quiz.cancel'), onclick: backToNudge });
     const error = el('p', { id: 'sb-error', class: 'error', role: 'alert' });
     const actions = el('div', { class: 'actions' }, cancel, wait, next);
     setView('quiz', title, body, hint, actions, error);
@@ -433,10 +434,10 @@
     const canNext = () => valid() && Date.now() >= readyAt;
     const update = () => {
       const secs = Math.max(0, Math.ceil((readyAt - Date.now()) / 1000));
-      wait.textContent = secs > 0 ? `Wait ${secs}s` : '';
+      wait.textContent = secs > 0 ? tt('page.quiz.wait', { s: secs }) : '';
       const ok = canNext();
       next.setAttribute('aria-disabled', ok ? 'false' : 'true');
-      hint.textContent = !valid() ? missingHint(q, read()) : secs > 0 ? 'Good. Almost there.' : 'Ready.';
+      hint.textContent = !valid() ? missingHint(q, read()) : secs > 0 ? tt('page.hint.almost') : tt('page.hint.ready');
     };
     ui.onInput = update;
     ui.timer = setInterval(update, 250);
@@ -458,7 +459,7 @@
     applyReply(r);
     const granted = r.safeUntil > Date.now();
     closeUi(true);
-    showToast(granted ? '3 minutes. Make them count.' : 'This was already handled in another tab.');
+    showToast(tt(granted ? 'page.toast.granted' : 'page.toast.handled'));
   }
 
   // ---------- toast ----------
@@ -613,6 +614,10 @@
       if (!enabled) { closeUi(false); stopCounting(); }
     });
     cleanups.push(off);
+
+    // A new language updates the open popup at once. An open questionnaire keeps its own until it closes.
+    const redraw = () => { if (ui && ui.view === 'nudge' && state && state.nudgeDue) showNudge(); };
+    cleanups.push(SB.page.onChange(redraw));
 
     intervalId = setInterval(pulse, cfg.tickMs);
   }

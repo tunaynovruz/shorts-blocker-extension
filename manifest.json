@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Shorts Blocker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Blocks short videos, feed videos and stories.",
   "permissions": [
     "storage"
@@ -23,7 +23,10 @@
         "https://m.youtube.com/*"
       ],
       "js": [
+        "src/lib/lock.js",
         "src/lib/storage.js",
+        "src/lib/i18n.js",
+        "src/i18n/page.js",
         "src/lib/questions.js",
         "src/lib/blocker.js",
         "src/content/nudge.js",
@@ -41,7 +44,10 @@
         "https://www.instagram.com/*"
       ],
       "js": [
+        "src/lib/lock.js",
         "src/lib/storage.js",
+        "src/lib/i18n.js",
+        "src/i18n/page.js",
         "src/lib/questions.js",
         "src/lib/blocker.js",
         "src/content/nudge.js",
@@ -61,7 +67,10 @@
         "https://m.facebook.com/*"
       ],
       "js": [
+        "src/lib/lock.js",
         "src/lib/storage.js",
+        "src/lib/i18n.js",
+        "src/i18n/page.js",
         "src/lib/questions.js",
         "src/lib/blocker.js",
         "src/content/nudge.js",
@@ -79,7 +88,10 @@
         "https://www.linkedin.com/*"
       ],
       "js": [
+        "src/lib/lock.js",
         "src/lib/storage.js",
+        "src/lib/i18n.js",
+        "src/i18n/page.js",
         "src/lib/questions.js",
         "src/lib/blocker.js",
         "src/content/nudge.js",
@@ -100,7 +112,10 @@
         "https://mobile.x.com/*"
       ],
       "js": [
+        "src/lib/lock.js",
         "src/lib/storage.js",
+        "src/lib/i18n.js",
+        "src/i18n/page.js",
         "src/lib/questions.js",
         "src/lib/blocker.js",
         "src/content/nudge.js",
@@ -114,6 +129,10 @@
       "run_at": "document_start"
     }
   ],
+  "options_ui": {
+    "page": "src/settings/settings.html",
+    "open_in_tab": true
+  },
   "background": {
     "service_worker": "src/background.js"
   }

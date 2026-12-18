@@ -1,26 +1,21 @@
-// Popup: today's usage (read only) and one switch per site, kept in sync with stored data.
+// Popup: today's usage and a read-only list of sites with a quiet status. Turning on is one click.
+// Turning off lives on the settings page.
 (function () {
-  const SITE_INFO = {
-    youtube:   { name: 'YouTube',   blocks: 'Shorts' },
-    instagram: { name: 'Instagram', blocks: 'Videos, Reels, Stories' },
-    facebook:  { name: 'Facebook',  blocks: 'Videos, Reels, Watch, Stories' },
-    linkedin:  { name: 'LinkedIn',  blocks: 'Videos' },
-    x:         { name: 'X',         blocks: 'Videos' },
-  };
+  const t = (key, params) => SB.i18n.t(key, params);
+  const ui = SB.ui;
 
   const list = document.getElementById('sites');
   const loading = document.getElementById('loading');
   const errorBox = document.getElementById('error');
-  const switches = {};
-  const times = {};
-  const saving = {}; // siteId -> saves in flight (the switch stays enabled so focus is kept)
   const today = document.getElementById('today');
   const todayTotal = document.getElementById('today-total');
   const todayLeft = document.getElementById('today-left');
-  const extras = document.getElementById('extras');
-  const effectsSwitch = document.getElementById('effects-switch');
-  let effectsSaving = 0;
+  const pending = document.getElementById('pending');
+  const pendingText = document.getElementById('pending-text');
+  const rows = {};
+  let settings = null;
   let rawUsage;
+  let usageLoaded = false;
   let errorTimer;
 
   function showError(message) {
@@ -29,87 +24,84 @@
     errorTimer = setTimeout(() => { errorBox.textContent = ''; }, 4000);
   }
 
-  function buildRow(siteId) {
-    const info = SITE_INFO[siteId] || { name: siteId, blocks: '' };
+  function buildRow(target) {
     const li = document.createElement('li');
-    const label = document.createElement('label');
-    label.className = 'site';
+    if (target === 'effects') li.className = 'extra';
+    const row = document.createElement('div');
+    row.className = 'site';
 
     const text = document.createElement('span');
     text.className = 'site-text';
     const name = document.createElement('span');
     name.className = 'site-name';
-    name.textContent = info.name;
-    const desc = document.createElement('span');
-    desc.className = 'site-desc';
-    desc.textContent = info.blocks;
-    text.append(name, desc);
-
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.className = 'switch';
-    input.setAttribute('role', 'switch');
-    input.addEventListener('change', () => onToggle(siteId, input));
+    const status = document.createElement('span');
+    status.className = 'site-status';
+    text.append(name, status);
 
     const time = document.createElement('span');
     time.className = 'site-time';
-    times[siteId] = time;
 
-    label.append(text, time, input);
-    li.append(label);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'turn-on';
+    button.addEventListener('click', async () => {
+      try {
+        settings = await SB.storage.turnOn(target);
+        errorBox.textContent = '';
+        render();
+      } catch (err) {
+        showError(t('ui.saveError'));
+      }
+    });
+
+    row.append(text, time, button);
+    li.append(row);
     list.append(li);
-    switches[siteId] = input;
+    rows[target] = { name, status, time, button };
   }
 
-  async function onToggle(siteId, input) {
-    const wanted = input.checked;
-    saving[siteId] = (saving[siteId] || 0) + 1;
-    try {
-      await SB.storage.setSiteEnabled(siteId, wanted);
-      errorBox.textContent = '';
-    } catch (err) {
-      showError('Could not save the change. Try again.');
-      try { input.checked = (await SB.storage.getSettings()).sites[siteId] !== false; } catch (e) { input.checked = !wanted; }
-    } finally {
-      saving[siteId]--;
-    }
-  }
-
-  async function onEffectsToggle() {
-    const wanted = effectsSwitch.checked;
-    effectsSaving++;
-    try {
-      await SB.storage.setEffectsEnabled(wanted);
-      errorBox.textContent = '';
-    } catch (err) {
-      showError('Could not save the change. Try again.');
-      try { effectsSwitch.checked = (await SB.storage.getSettings()).effectsEnabled !== false; } catch (e) { effectsSwitch.checked = !wanted; }
-    } finally {
-      effectsSaving--;
-    }
-  }
-
-  function render(settings) {
-    effectsSwitch.checked = settings.effectsEnabled !== false;
-    for (const siteId of SB.SITES) {
-      switches[siteId].checked = settings.sites[siteId] !== false;
-    }
-  }
-
-  function formatTime(ms) {
+  function formatUsage(ms) {
     const m = Math.floor(ms / 60000);
-    if (m < 1) return ms > 0 ? '<1 min' : '0 min';
-    return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+    if (m >= 1) return ui.duration(m * 60000);
+    return ms > 0 ? t('ui.dur.lessThanMin') : t('ui.dur.min', { n: 0 });
+  }
+
+  function render() {
+    if (!settings) return;
+    const now = Date.now();
+    for (const target of SB.lock.TARGETS) {
+      const r = rows[target];
+      const s = ui.offState(settings, target, now);
+      const name = ui.name(target);
+      r.name.textContent = name;
+      r.status.textContent = !s.off ? t('ui.status.on')
+        : s.until ? t('ui.status.offUntil', { time: ui.timeOfDay(s.until) }) : t('ui.status.off');
+      r.button.hidden = !s.off;
+      r.button.textContent = t('ui.turnOn');
+      r.button.setAttribute('aria-label', t('ui.turnOnAria', { name }));
+    }
+
+    const req = ui.requestState(settings, now);
+    pending.hidden = !req || req.phase === 'expired';
+    if (!pending.hidden) {
+      const name = ui.name(req.target);
+      pendingText.textContent = req.phase === 'wait'
+        ? t('ui.pending.wait', { name, time: ui.duration(req.readyAt - now) })
+        : t('ui.pending.confirm', { name });
+    }
+    renderUsage();
   }
 
   // Usage is only read here. SB.timer.normalize gives a clean state for today.
   function renderUsage() {
+    if (!usageLoaded) return;
     const usage = SB.timer.normalize(rawUsage, Date.now());
-    todayTotal.textContent = formatTime(usage.totalMs);
+    todayTotal.textContent = formatUsage(usage.totalMs);
     todayLeft.textContent = String(SB.timer.questionnairesLeft(usage));
-    for (const siteId of SB.SITES) {
-      const ms = usage.perSite[siteId] || 0;
-      times[siteId].textContent = ms > 0 ? formatTime(ms) : '';
+    for (const target of SB.lock.TARGETS) {
+      if (target === 'effects') continue;
+      const ms = usage.perSite[target] || 0;
+      rows[target].time.textContent = ms > 0 ? formatUsage(ms) : '';
     }
     today.hidden = false;
   }
@@ -117,38 +109,44 @@
   async function initUsage() {
     try {
       rawUsage = (await chrome.storage.local.get('usage')).usage;
+      usageLoaded = true;
       renderUsage();
     } catch (err) {
-      return; // the list of switches still works without the numbers
+      return; // the list still works without the numbers
     }
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && changes.usage) { rawUsage = changes.usage.newValue; renderUsage(); }
     });
-    setInterval(renderUsage, 30000); // picks up midnight while the popup stays open
   }
 
   async function init() {
-    SB.SITES.forEach(buildRow);
+    await SB.i18n.ready;
+    ui.apply(document);
+    document.title = t('ui.title');
+    const markLang = ui.bindLanguage(document.getElementById('lang'), () => showError(t('ui.saveError')));
+    SB.lock.TARGETS.forEach(buildRow);
+
+    document.getElementById('open-settings').addEventListener('click', (e) => {
+      e.preventDefault();
+      chrome.runtime.openOptionsPage();
+    });
+    document.getElementById('pending-cancel').addEventListener('click', async () => {
+      try { settings = await SB.storage.cancelOff(); render(); } catch (err) { showError(t('ui.saveError')); }
+    });
+
+    SB.i18n.onChange(() => { ui.apply(document); document.title = t('ui.title'); markLang(); render(); });
     initUsage();
     try {
-      render(await SB.storage.getSettings());
+      settings = await SB.storage.getSettings();
     } catch (err) {
-      loading.textContent = 'Could not load settings.';
+      loading.textContent = t('ui.loadError');
       return;
     }
     loading.hidden = true;
     list.hidden = false;
-    extras.hidden = false;
-    effectsSwitch.addEventListener('change', onEffectsToggle);
-    SB.storage.onSettingsChanged((settings) => {
-      // Don't overwrite a switch while its save is in flight.
-      if (!effectsSaving) effectsSwitch.checked = settings.effectsEnabled !== false;
-      for (const siteId of SB.SITES) {
-        if (!saving[siteId]) {
-          switches[siteId].checked = settings.sites[siteId] !== false;
-        }
-      }
-    });
+    render();
+    SB.storage.onSettingsChanged((s) => { settings = s; render(); });
+    setInterval(render, 15000); // time moves the status on its own (waits end, offs expire, midnight)
   }
 
   init();
