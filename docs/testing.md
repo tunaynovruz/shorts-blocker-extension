@@ -29,7 +29,7 @@ Do these in order. Stop and note the step if one fails.
 11. **Typing pauses effects.** Click a text box, such as a comment box, and type a few words. Expected: effects pause while you type, and your text stays. They return after you stop.
 12. **Questionnaire.** At the next popup click **Earn 3 minutes** and finish the 5 questions. Expected: 3 quiet minutes with no popup and no effects. Video blocking stays on.
 13. **No popup on a YouTube video page.** Play a normal video for over a minute. Expected: no popup. Today's time in the extension popup does not grow.
-14. **Switches work at once.** Use the switches: turn a site off, then on, and turn effects off, then on. Expected: each change works at once, with no reload.
+14. **Switching on is easy.** In the menu, check each site shows "On" and has no off switch. Expected: only status and a Settings link. (The full off flow is in "Switching off", below. It takes over 10 minutes.)
 
 ## Checks for every site
 - **Direct visit:** type a blocked address in the address bar. You should see the full-page "Blocked" message. The link should open the home page.
@@ -37,8 +37,8 @@ Do these in order. Stop and note the step if one fails.
 - **Back / forward:** go from a blocked page to an allowed one and back. The message appears and disappears correctly. Sound from the allowed page still works.
 - **Long scroll:** scroll the feed for a couple of minutes. No video shows or plays. Blocked videos show a small "Video blocked" box. Post text stays visible.
 - **Sound:** no sound from any blocked video, even for a moment. Open a blocked page with sound on.
-- **Toggle off:** in the extension popup, turn the site off. Everything comes back at once, without a reload. Normal playback works with sound.
-- **Toggle on:** turn it on again. Blocking returns without a reload.
+- **Switched off (after the off flow):** the site is not blocked. Normal playback works with sound. Nothing needs a reload.
+- **Back on:** when you turn it on, or after 1 hour, blocking returns without a reload.
 - **Normal use:** you can still write a post, write a comment, search, and send and read messages.
 - **Messages:** videos inside private messages still play.
 - **Other sites:** turning one site off does not change the others.
@@ -98,7 +98,7 @@ Timeline and post videos are blocked on `x.com` and `twitter.com`. X has no stor
 - **Questionnaire:** 5 questions, 5 seconds wait on each. A too-short answer is refused. Closing it early earns nothing. Answers are not kept after you close it.
 - **Safe time:** after you finish, there are 3 minutes with no popup. Blocking stays on and time still counts.
 - **Limit:** after 3 questionnaires in one day, the popup says you cannot earn more. The extension popup shows "Questionnaires left: 0".
-- **Site switched off:** its time does not count and it gets no popup.
+- **Site switched off:** its time does not count and it gets no popup (needs the off flow below).
 - **YouTube video page:** `/watch` is not counted and gets no popup. A popup that was due waits until you leave that page.
 - **Midnight:** change the computer clock to just before midnight and wait. After midnight the totals and questionnaires left reset. Set the clock back to normal afterward. Moving the clock may reset the day.
 - **Popup over a site's own window:** if the site has its own dialog open (for example a post or photo viewer), the popup still shows on top and can be used. Pressing Tab stays inside the popup.
@@ -123,6 +123,32 @@ Also check:
 - **Typing:** a half-written post or comment survives every effect.
 - **Reload and navigation:** effects stay after a reload and after moving between pages.
 - **Safe time:** effects stop during the 3 safe minutes and return after. They also stop at midnight.
-- **Effects off:** the effects switch in the extension popup removes all effects at once. Switching the site off does too.
+- **Effects off:** after the off flow for "Mess with the page", all effects are removed at once. Switching the site off does too.
 - **Extension popup:** it always opens and works, whatever effects are active.
 - **Reduced motion:** turn on "reduce motion" in your system settings. Nothing should animate.
+
+## Language
+- **Automatic:** with a fresh profile or no saved choice, the menu uses the browser language (Azerbaijani if the browser is Azerbaijani, else English).
+- **Menu:** click **AZ**. The menu changes at once. Click **EN** to go back.
+- **Settings:** open Settings. The same choice is shown. Change it there. The menu follows.
+- **Sites:** reload a site tab. The reminder, the questions and the "Blocked" page use the chosen language. Effect texts ("Back to work", the scroll note) too.
+- **Copy questions in Azerbaijani:** type the sentence with plain letters (e for ə, o for ö, and so on). It is accepted.
+- **Wording:** read a few Azerbaijani texts. They should be natural and informal, not Turkish.
+
+## Switching off
+This takes more than 20 minutes. Do it once for a site, and once for "Mess with the page". Use a site you do not mind having off for an hour.
+1. **Menu only shows status:** open the toolbar menu. There is no way to switch off there. Settings is a link.
+2. **Start:** in Settings, click **Turn off…** for a site. Expected: a page explains the steps (5 questions, the wait, the confirm time, 1 hour off).
+3. **Keep it on:** click **Keep it on**. Nothing changes.
+4. **Questions:** click **Continue**. Expected: 5 questions, one at a time. The Next button waits 10 seconds on each. Too-short or repeated-letter answers are refused.
+5. **Leaving the tab only pauses:** answer 2 questions, then switch to another tab for a while. Come back. Expected: you are still on the same question. The 10-second timer was paused while you were away. Then close or reload Settings, or change the language. Expected: you start again from the steps page. Nothing is off.
+6. **Wait:** finish all 5 questions. Expected: a waiting page with the time left. You can close it. The site is still on and blocked.
+7. **One at a time:** while waiting, try **Turn off…** on another site. Expected: it is refused ("Another request is in progress").
+8. **Cancel from the menu:** the menu shows the pending request with **Cancel**. Click it. Expected: the request is gone, with one click. Start the flow again.
+9. **Early:** during the wait, the confirm button is not there. Nothing turns off by itself.
+10. **Expired:** after the wait, do not confirm. Keep the Settings tab open for 10 more minutes. Expected: "The request expired". Repeat, but close the Settings tab and open it after 10 minutes. Expected: Settings opens with the normal list, with no message. In both cases the site is still on. You must start again.
+11. **Confirm:** start again, finish the wait, and confirm within 10 minutes. Expected: the site is off. It is not blocked and gets no popup. The menu shows "Off until ...".
+12. **Turn on:** click **Turn on**. Expected: on at once, with one click, no reload.
+13. **Return after 1 hour:** turn a site off again, keep a tab of it open, and wait 1 hour. Expected: the site is on again by itself, and blocking returns in the open tab without a reload.
+14. **Old settings:** if you have a profile that used version 1.0.0 with a site switched off, update. Expected: it is on.
+15. **Effects:** repeat steps 2 to 12 for "Mess with the page". Expected: while it is off, no effects. After it, effects are possible again.

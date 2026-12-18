@@ -2,7 +2,7 @@
 
 A Chrome extension that blocks short videos, feed videos and stories. It also counts your time on these sites. If you keep scrolling, it gets in your way on purpose.
 
-It adds friction. It is not a lock. You can always turn it off.
+It adds friction. It is not a lock. Switching it off is slow on purpose, but anyone can disable or remove it at `chrome://extensions` at any time.
 
 ## What it blocks
 - **YouTube:** Shorts only.
@@ -27,7 +27,7 @@ After every minute of counted time, a popup shows:
 
 If you are typing, the popup waits until you stop. It never clears or covers your text.
 
-A site you switch off in the extension popup is not counted and not interrupted.
+A site that is switched off (see "Switching off is slow on purpose") is not counted and not interrupted.
 
 ## The questionnaire
 **Earn 3 minutes** opens a questionnaire.
@@ -66,10 +66,30 @@ This extension deliberately messes with the feeds of the five sites when you kee
 - Effects stop during safe minutes and at the daily reset.
 
 **How to switch effects off**
-- Use the effects switch in the extension popup. It turns off all effects at once.
-- Or switch a site off in the popup. That removes its effects and its blocking.
-- Changes apply at once, with no page reload.
-- You can also remove the extension (see below).
+- It is slow on purpose. See the next section.
+
+## Switching off is slow on purpose
+The extension makes it hard to switch things off. This is part of the idea. It applies to each of the five sites and to "Mess with the page" (the effects).
+
+- The toolbar menu only shows the status. It has no off switch.
+- To switch something off, open **Settings** and choose **Turn off…**.
+- Then you answer 5 questions. You wait 10 seconds on each one.
+- Then you wait 10 minutes.
+- Then you come back and confirm within 10 minutes.
+- It is then off for 1 hour. After that it turns on again by itself.
+- Only one request can run at a time.
+- Switching on again, and cancelling a request, take one click.
+
+If you close or reload Settings halfway through the questions, you start over. Nothing turns off by itself.
+
+You can always disable or remove the extension at `chrome://extensions`. The extension cannot stop that, and it does not try.
+
+Settings from version 1.0.0 that said "off" are reset to "on".
+
+## Languages
+The extension speaks English and Azerbaijani. On first use it follows your browser language. Use **EN | AZ** in the toolbar menu or in Settings to choose. Your choice wins. It covers the menu, Settings, the reminder, the questions, the "Blocked" page and the effects. When you copy a sentence in Azerbaijani, plain Latin letters are accepted (for example e for ə).
+
+Azərbaycanca: Shorts Blocker YouTube, Instagram, Facebook, LinkedIn və X saytlarında qısa videoları, lent videolarını və hekayələri bloklayır. Orada keçirdiyin vaxtı sayır, hər dəqiqədən sonra xatırladır və sən davam etsən, lenti qəsdən qarışdırır. Menyuda EN | AZ düyməsi var, dili oradan seçə bilərsən. Söndürmək qəsdən çətinləşdirilib, amma `chrome://extensions` səhifəsində əlavəni istənilən vaxt söndürə və ya silə bilərsən.
 
 ## Install from GitHub
 1. Get the files from this repository. Either:
@@ -91,13 +111,13 @@ Open a tab on one of the five sites again after you install. Tabs that were alre
 Open `chrome://extensions` and click **Remove** on the extension card. This also deletes everything it stored. Then you can delete the folder.
 
 ## Permissions
-- **storage:** keeps your settings and today's numbers in this browser.
+- **storage:** keeps your settings (language, off times) and today's numbers in this browser.
 - **Running on the five sites:** the extension runs on YouTube, Instagram, Facebook, LinkedIn and X (including twitter.com). It does this to block videos, count time and show the popup.
 
 It asks for nothing else. No tabs, history, cookies or web requests. It makes no network requests. See [PRIVACY.md](PRIVACY.md).
 
 ## Known limits
-- This is friction, not a lock. You can switch it off, or remove it.
+- This is friction, not a lock. You can disable or remove it at `chrome://extensions`.
 - Sites change their pages often. Blocking can break and need a fix. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - On a YouTube channel page, the Shorts tab stays visible. If you click it, the page shows "Blocked".
 - If you change the computer clock, the day may reset.
@@ -114,5 +134,5 @@ node --test tests/
 - [Manual testing](docs/testing.md)
 - [Privacy](PRIVACY.md)
 - [Contributing](CONTRIBUTING.md)
-- Plans: [v1](docs/plans/v1.md) (blocking and switches), [v2](docs/plans/v2.md) (time, popup, questionnaire), [v3](docs/plans/v3.md) (page effects)
+- Plans: [v1](docs/plans/v1.md) (blocking), [v2](docs/plans/v2.md) (time, popup, questionnaire), [v3](docs/plans/v3.md) (page effects), [v1.1](docs/plans/v1.1.md) (languages and slow switching off)
 - [License](LICENSE) (MIT)
