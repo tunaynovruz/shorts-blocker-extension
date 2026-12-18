@@ -1,0 +1,95 @@
+/* Page effects (v3). Every rule needs html[data-sb-fx-on]; the script removes that
+   attribute while the user types, so all effects switch off at once.
+   html[data-sb-fx~="name"] says which effects are active. Marks on site elements are
+   data-sb-fx-* attributes only: the site's own styles and inline styles are not touched. */
+
+/* ---------- images: grayscale + blur share one filter ---------- */
+html[data-sb-fx-on][data-sb-fx~="grayscale"] { --sb-fx-gray: grayscale(1); }
+html[data-sb-fx-on][data-sb-fx~="blur"] { --sb-fx-blur: blur(14px); }
+
+html[data-sb-fx-on]:is([data-sb-fx~="grayscale"], [data-sb-fx~="blur"]) [data-sb-fx-img] {
+  filter: var(--sb-fx-gray,) var(--sb-fx-blur,) !important;
+}
+
+/* Blur clears while the image (or its wrapper, e.g. an overlay link) is hovered,
+   and while anything in the post has keyboard focus. */
+html[data-sb-fx-on] :hover > [data-sb-fx-img],
+html[data-sb-fx-on] [data-sb-fx-post]:focus-within [data-sb-fx-img] {
+  --sb-fx-blur: initial;
+}
+
+/* ---------- rotate: a stable angle per image (8 to 180 degrees) ---------- */
+[data-sb-fx-rot="0"] { --sb-fx-angle: 8deg; }
+[data-sb-fx-rot="1"] { --sb-fx-angle: -17deg; }
+[data-sb-fx-rot="2"] { --sb-fx-angle: 29deg; }
+[data-sb-fx-rot="3"] { --sb-fx-angle: -45deg; }
+[data-sb-fx-rot="4"] { --sb-fx-angle: 90deg; }
+[data-sb-fx-rot="5"] { --sb-fx-angle: -120deg; }
+[data-sb-fx-rot="6"] { --sb-fx-angle: 160deg; }
+[data-sb-fx-rot="7"] { --sb-fx-angle: 180deg; }
+
+/* The independent `rotate`, `scale` and `translate` properties leave the site's
+   own `transform` alone. */
+html[data-sb-fx-on][data-sb-fx~="rotate"] [data-sb-fx-rot] {
+  rotate: var(--sb-fx-angle) !important;
+  /* A turned image can lie over text and links; clicks pass through to them. */
+  pointer-events: none !important;
+}
+
+/* ---------- shrink: feed posts at 60%, layout slots stay as the site made them ---------- */
+html[data-sb-fx-on][data-sb-fx~="shrink"] [data-sb-fx-post] {
+  scale: 0.6 !important;
+  transform-origin: top center !important;
+}
+
+/* ---------- vanish: space stays, so nothing jumps ---------- */
+html[data-sb-fx-on][data-sb-fx~="vanish"] [data-sb-fx-gone] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* ---------- cover: a pseudo-element on the image wrapper, no new child nodes ---------- */
+html[data-sb-fx-on][data-sb-fx~="cover"] [data-sb-fx-cover="rel"] {
+  position: relative !important;
+}
+html[data-sb-fx-on][data-sb-fx~="cover"] [data-sb-fx-cover]::after {
+  content: "Back to work";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 8px;
+  background: #1b1b1f;
+  color: #f2f2f5;
+  font: 600 clamp(12px, 2.4vw, 20px) / 1.3 system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none; /* links under the cover stay clickable */
+}
+
+/* ---------- shuffle rules are written to an adopted style sheet by effects.js ---------- */
+
+/* ---------- short transitions only ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sb-fx-on] [data-sb-fx-img] { transition: filter 0.25s, rotate 0.3s; }
+  html[data-sb-fx-on] [data-sb-fx-post] { transition: translate 0.3s, scale 0.3s, opacity 0.3s; }
+}
+
+/* ---------- "Scrolling paused" note: small, not modal ---------- */
+[data-sb="fx-note"] {
+  all: initial;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #1b1b1f;
+  color: #f2f2f5;
+  font: 600 13px / 1.2 system-ui, sans-serif;
+  pointer-events: none;
+}
+html:not([data-sb-fx-on]) [data-sb="fx-note"] { display: none; }

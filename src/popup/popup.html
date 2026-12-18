@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Shorts Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>Shorts Blocker</h1>
+
+    <section id="today" class="today" aria-label="Today" hidden>
+      <p class="today-total">Today: <strong id="today-total">0 min</strong></p>
+      <p class="today-left">Questionnaires left: <strong id="today-left">3</strong></p>
+    </section>
+
+    <ul id="sites" class="sites" aria-label="Sites to block" hidden></ul>
+    <section id="extras" class="extras" aria-label="Page effects" hidden>
+      <label class="site">
+        <span class="site-text">
+          <span class="site-name">Mess with the page</span>
+          <span class="site-desc">Random effects when you ignore the reminder</span>
+        </span>
+        <input type="checkbox" id="effects-switch" class="switch" role="switch">
+      </label>
+    </section>
+    <p id="loading" class="note">Loading…</p>
+
+    <p id="error" class="error" role="status" aria-live="polite"></p>
+    <p class="note">Changes apply right away.</p>
+  </main>
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/timer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

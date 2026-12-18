@@ -1,0 +1,120 @@
+{
+  "manifest_version": 3,
+  "name": "Shorts Blocker",
+  "version": "1.0.0",
+  "description": "Blocks short videos, feed videos and stories.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Shorts Blocker",
+    "default_popup": "src/popup/popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "src/lib/storage.js",
+        "src/lib/questions.js",
+        "src/lib/blocker.js",
+        "src/content/nudge.js",
+        "src/content/effects.js",
+        "src/content/youtube.js"
+      ],
+      "css": [
+        "src/styles/blocker.css",
+        "src/styles/effects.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "src/lib/storage.js",
+        "src/lib/questions.js",
+        "src/lib/blocker.js",
+        "src/content/nudge.js",
+        "src/content/effects.js",
+        "src/content/instagram.js"
+      ],
+      "css": [
+        "src/styles/blocker.css",
+        "src/styles/effects.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*",
+        "https://m.facebook.com/*"
+      ],
+      "js": [
+        "src/lib/storage.js",
+        "src/lib/questions.js",
+        "src/lib/blocker.js",
+        "src/content/nudge.js",
+        "src/content/effects.js",
+        "src/content/facebook.js"
+      ],
+      "css": [
+        "src/styles/blocker.css",
+        "src/styles/effects.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "js": [
+        "src/lib/storage.js",
+        "src/lib/questions.js",
+        "src/lib/blocker.js",
+        "src/content/nudge.js",
+        "src/content/effects.js",
+        "src/content/linkedin.js"
+      ],
+      "css": [
+        "src/styles/blocker.css",
+        "src/styles/effects.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://mobile.twitter.com/*",
+        "https://mobile.x.com/*"
+      ],
+      "js": [
+        "src/lib/storage.js",
+        "src/lib/questions.js",
+        "src/lib/blocker.js",
+        "src/content/nudge.js",
+        "src/content/effects.js",
+        "src/content/x.js"
+      ],
+      "css": [
+        "src/styles/blocker.css",
+        "src/styles/effects.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  }
+}
