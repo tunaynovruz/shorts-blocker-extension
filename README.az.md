@@ -136,5 +136,4 @@ node --test tests/
 - [Əllə yoxlama](docs/testing.az.md)
 - [Məxfilik](PRIVACY.az.md)
 - [Töhfə vermək](CONTRIBUTING.az.md)
-- Planlar (ingiliscə): [v1](docs/plans/v1.md) (bloklama), [v2](docs/plans/v2.md) (vaxt, pəncərə, sorğu), [v3](docs/plans/v3.md) (səhifə effektləri), [v1.1](docs/plans/v1.1.md) (dillər və yavaş söndürmə)
 - [Lisenziya](LICENSE) (MIT, ingiliscə)

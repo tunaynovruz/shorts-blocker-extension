@@ -136,5 +136,4 @@ node --test tests/
 - [Manual testing](docs/testing.md)
 - [Privacy](PRIVACY.md)
 - [Contributing](CONTRIBUTING.md)
-- Plans: [v1](docs/plans/v1.md) (blocking), [v2](docs/plans/v2.md) (time, popup, questionnaire), [v3](docs/plans/v3.md) (page effects), [v1.1](docs/plans/v1.1.md) (languages and slow switching off)
 - [License](LICENSE) (MIT)

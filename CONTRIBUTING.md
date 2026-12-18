@@ -11,7 +11,7 @@
 - `src/popup/`: the toolbar menu. It shows status only.
 - `src/settings/`: the Settings page, where the slow switch-off flow lives.
 - `src/i18n/`: strings. `ui.js` is for the menu and Settings, `page.js` is for the Blocked page, effects and page texts. Questions and reminder messages are in `src/lib/questions.js`.
-- `tests/`: unit tests. `docs/`: plans and the manual test list.
+- `tests/`: unit tests. `docs/`: the manual test list.
 
 It is plain JavaScript. There is no build step and no dependencies. Edit a file, reload the extension, reload the tab.
 

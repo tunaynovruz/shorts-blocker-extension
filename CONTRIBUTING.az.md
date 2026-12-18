@@ -11,7 +11,7 @@
 - `src/popup/`: alətlər panelindəki menyu. Yalnız vəziyyəti göstərir.
 - `src/settings/`: Parametrlər səhifəsi. Yavaş söndürmə axını buradadır.
 - `src/i18n/`: mətnlər. `ui.js` menyu və Parametrlər üçündür, `page.js` Bloklanıb səhifəsi, effektlər və səhifə mətnləri üçündür. Suallar və xatırlatma mesajları `src/lib/questions.js` içindədir.
-- `tests/`: unit testlər. `docs/`: planlar və əllə yoxlama siyahısı.
+- `tests/`: unit testlər. `docs/`: əllə yoxlama siyahısı.
 
 Kod sadə JavaScript-dir. Build addımı və asılılıq yoxdur. Faylı dəyiş, əlavəni yenilə, tabı yenilə.
 
