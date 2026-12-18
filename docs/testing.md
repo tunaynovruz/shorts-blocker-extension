@@ -1,5 +1,7 @@
 # Manual testing
 
+**English** | [Azərbaycanca](testing.az.md)
+
 Test by hand in a normal Chrome window where you are logged in. Do one site at a time. No tools or scripts are needed.
 
 ## Load the extension and see errors

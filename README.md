@@ -1,5 +1,7 @@
 # Shorts Blocker
 
+**English** | [Azərbaycanca](README.az.md)
+
 A Chrome extension that blocks short videos, feed videos and stories. It also counts your time on these sites. If you keep scrolling, it gets in your way on purpose.
 
 It adds friction. It is not a lock. Switching it off is slow on purpose, but anyone can disable or remove it at `chrome://extensions` at any time.
@@ -89,7 +91,7 @@ Settings from version 1.0.0 that said "off" are reset to "on".
 ## Languages
 The extension speaks English and Azerbaijani. On first use it follows your browser language. Use **EN | AZ** in the toolbar menu or in Settings to choose. Your choice wins. It covers the menu, Settings, the reminder, the questions, the "Blocked" page and the effects. When you copy a sentence in Azerbaijani, plain Latin letters are accepted (for example e for ə).
 
-Azərbaycanca: Shorts Blocker YouTube, Instagram, Facebook, LinkedIn və X saytlarında qısa videoları, lent videolarını və hekayələri bloklayır. Orada keçirdiyin vaxtı sayır, hər dəqiqədən sonra xatırladır və sən davam etsən, lenti qəsdən qarışdırır. Menyuda EN | AZ düyməsi var, dili oradan seçə bilərsən. Söndürmək qəsdən çətinləşdirilib, amma `chrome://extensions` səhifəsində əlavəni istənilən vaxt söndürə və ya silə bilərsən.
+A full Azerbaijani version of this file is in [README.az.md](README.az.md).
 
 ## Install from GitHub
 1. Get the files from this repository. Either:

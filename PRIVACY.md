@@ -1,5 +1,7 @@
 # Privacy
 
+**English** | [Azərbaycanca](PRIVACY.az.md)
+
 Shorts Blocker keeps everything in your browser.
 
 ## What is stored

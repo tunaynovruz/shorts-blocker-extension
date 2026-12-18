@@ -1,5 +1,7 @@
 # Contributing
 
+**English** | [Azərbaycanca](CONTRIBUTING.az.md)
+
 ## Layout
 - `manifest.json`: Chrome extension manifest (version 3).
 - `src/background.js`: service worker. It owns the daily numbers.
@@ -46,7 +48,7 @@ In each content script list in `manifest.json`, the order is: `lock.js`, `storag
 1. Add one object to `EFFECT_LIST` in `src/content/effects.js`: `name`, `isAvailable(ctx)`, `apply(ctx)`, `revert(ctx)`. `apply` runs again after feed changes, so it must be safe to repeat. `revert` must remove everything.
 2. Add the name to `EFFECTS` in `src/lib/escalation.js`.
 3. Add its CSS in `src/styles/effects.css`, keyed on `html[data-sb-fx~="name"]`.
-4. Add it to the effects list in the README and in `docs/testing.md`.
+4. Add it to the effects list in `README.md`, `README.az.md`, `docs/testing.md` and `docs/testing.az.md`.
 
 ## Safety rules for effects
 - Use CSS only. Never move, delete or add site elements. Marks are `data-sb-fx-*` attributes.
@@ -62,3 +64,4 @@ In each content script list in `manifest.json`, the order is: `lock.js`, `storag
 - Do the "10-minute check" in [docs/testing.md](docs/testing.md), and the list for any site you changed.
 - Check that videos in messages still play and that typing is never blocked.
 - Keep the change small. Do not add dependencies or network requests.
+- If you change a document that has an `.az.md` version, update both in the same change. If you cannot write Azerbaijani, say so in the pull request.
