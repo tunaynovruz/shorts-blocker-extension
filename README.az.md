@@ -7,7 +7,7 @@ Qısa videoları, lent videolarını və hekayələri bloklayan Chrome əlavəsi
 Bu, söndürməyi və sürüşdürməyi çətinləşdirən maneədir, kilid deyil. Söndürmək qəsdən yavaşdır, amma hər kəs əlavəni istənilən vaxt `chrome://extensions` səhifəsində söndürə və ya silə bilər.
 
 ## Nəyi bloklayır
-- **YouTube:** yalnız Shorts.
+- **YouTube:** yalnız Shorts. Ana səhifədə, axtarışda və videoların yanında gizlədilir, Shorts menyu keçidi hər yerdə gizlədilir, Shorts səhifələri isə bloklanır. YouTube-da başqa heç nəyə toxunulmur.
 - **Instagram:** videolar, Reels və Stories.
 - **Facebook:** videolar, Reels, Watch və Stories.
 - **LinkedIn:** videolar.
@@ -17,10 +17,10 @@ Bloklanmış səhifədə "Bloklanıb" yazısı görünür. Lentdə bloklanmış 
 
 Şəxsi mesajlardakı videolara baxmaq mümkündür.
 
-Adi YouTube videoları bloklanmır. Onların vaxtı sayılmır və baxışın heç vaxt yarımçıq kəsilmir.
+Adi YouTube videoları bloklanmır. YouTube-da vaxt sayılmır, pəncərə açılmır və səhifə effektləri işləmir.
 
 ## Hər dəqiqədən sonra xatırlatma
-Əlavə beş saytda keçirdiyin vaxtı sayır. Yalnız tab görünəndə və aktiv olanda sayır. Gün üçün bir ümumi say var və beş sayt üçün eynidir. Say gecə yarısı (yerli vaxtla) yenidən başlayır.
+Əlavə Instagram, Facebook, LinkedIn və X saytlarında keçirdiyin vaxtı sayır. Yalnız tab görünəndə və aktiv olanda sayır. Gün üçün bir ümumi say var və bu dörd sayt üçün eynidir. Say gecə yarısı (yerli vaxtla) yenidən başlayır.
 
 Hər sayılan dəqiqədən sonra pəncərə açılır. Orada bunlar var:
 - bu günün ümumi vaxtı,
@@ -44,11 +44,11 @@ Sorğunu bitirsən, 3 sakit dəqiqə qazanırsan. Bu dəqiqələrdə pəncərə 
 Bunu gündə 3 dəfə edə bilərsən. Yəni ən çox 9 sakit dəqiqə.
 
 ## Səhifə effektləri (quraşdırmadan əvvəl oxu)
-Sən sürüşdürməyə davam edəndə bu əlavə beş saytın lentini qəsdən qarışdırır. Əsas ideya budur. Bu, narahat etmək üçündür. Eyni zamanda təhlükəsizdir və geri qaytarıla bilər.
+Sən sürüşdürməyə davam edəndə bu əlavə Instagram, Facebook, LinkedIn və X saytlarının lentini qəsdən qarışdırır. Əsas ideya budur. Bu, narahat etmək üçündür. Eyni zamanda təhlükəsizdir və geri qaytarıla bilər.
 
 **Effektlər nə vaxt başlayır**
 - Pəncərəni bağlayanda bir təsadüfi effekt başlayır. Növbəti dəfə bağlayanda onu başqası əvəz edir.
-- Bir gündə 10 dəqiqədən sonra (beş sayt birlikdə) iki effekt eyni vaxtda işləyir. Bundan sonra hər əlavə 5 dəqiqəyə bir effekt də artır, ən çox dörd.
+- Bir gündə 10 dəqiqədən sonra (dörd sayt birlikdə) iki effekt eyni vaxtda işləyir. Bundan sonra hər əlavə 5 dəqiqəyə bir effekt də artır, ən çox dörd.
 
 **Effektlər**
 - **rotate:** şəkillər sabit təsadüfi bucaq altında dönür.
@@ -122,6 +122,7 @@ Başqa heç nə istəmir. Tablara, tarixçəyə, kukilərə və veb sorğuların
 - Bu, maneədir, kilid deyil. Əlavəni `chrome://extensions` səhifəsində söndürə və ya silə bilərsən.
 - Saytlar səhifələrini tez-tez dəyişir. Bloklama pozula bilər və düzəliş tələb edə bilər. Bax: [CONTRIBUTING.az.md](CONTRIBUTING.az.md).
 - YouTube kanal səhifəsində Shorts tabı görünməyə davam edir. Ona klik etsən, səhifədə "Bloklanıb" yazılır.
+- Shorts YouTube-un abunəliklər və kanal səhifələrində hələ də görünə bilər. Birini açsan, səhifədə "Bloklanıb" yazılır.
 - Kompüterin saatını dəyişsən, gün sıfırlana bilər.
 - Hər saytın giriş tələb edən səhifələri hələ də daha geniş sınaq tələb edir.
 

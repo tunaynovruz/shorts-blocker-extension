@@ -25,14 +25,6 @@
   // Stable hooks only: element names, roles, data attributes. The outermost match wins,
   // so a post never contains another post (comments, quoted posts, wrapper + inner).
   const SITES = {
-    youtube: {
-      posts: [
-        'ytd-rich-item-renderer', 'ytd-video-renderer', 'ytd-compact-video-renderer',
-        'ytd-grid-video-renderer', 'yt-lockup-view-model',
-        'ytm-rich-item-renderer', 'ytm-video-with-context-renderer', 'ytm-compact-video-renderer',
-      ].join(','),
-      skip: /^\/(?:watch|shorts|live_chat|embed)(?:\/|$)/i,   // never beside a video being watched
-    },
     instagram: { posts: 'main article' },
     facebook: { posts: '[role="main"] [role="article"], [data-pagelet^="FeedUnit"]' },
     linkedin: {
@@ -57,7 +49,6 @@
   const ZONES = [
     '[data-sb]', 'dialog', '[role="dialog"]', '[aria-modal="true"]', EDITOR,
     '[data-testid="DMDrawer"]', '[data-testid="DmActivityContainer"]', '[class*="msg-overlay"]',
-    '#player', 'ytd-player',
   ].join(',');
   const INTERACTIVE = EDITOR + ',button,a[href],select,summary,video,audio,[role="button"],[role="link"],' +
     '[role="menuitem"],[role="option"],[role="tab"],[role="slider"],[role="combobox"],[role="listbox"],' +
@@ -516,9 +507,9 @@
     } catch (e) { /* the language stays English */ }
     if (SB.nudge && typeof SB.nudge.onState === 'function') unsubs.push(SB.nudge.onState(onState));
     // Heartbeats (so onState) stop on some pages, so notice navigation ourselves:
-    // YouTube's own event, back/forward, and a cheap URL check once a second.
+    // back/forward, and a cheap URL check once a second.
     const nav = () => { if (location.href !== lastHref) schedule(); };
-    for (const [t, n] of [[document, 'yt-navigate-finish'], [window, 'popstate']]) {
+    for (const [t, n] of [[window, 'popstate']]) {
       t.addEventListener(n, nav);
       listeners.push([t, n, nav, false]);
     }

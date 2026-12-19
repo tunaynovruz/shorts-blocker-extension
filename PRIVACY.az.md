@@ -6,7 +6,7 @@ Shorts Blocker hər şeyi sənin brauzerində saxlayır.
 
 ## Nə saxlanır
 - Parametrlərin: seçdiyin dil, saytın və ya səhifə effektlərinin söndürüldüyü vaxtın bitmə anı və gözləyən söndürmə istəyi (nəyi və nə vaxt).
-- Bu günün vaxtı: ümumi say və hər sayt üçün ayrıca rəqəm.
+- Bu günün vaxtı: ümumi say və vaxtı sayılan hər sayt üçün ayrıca rəqəm (Instagram, Facebook, LinkedIn və X; YouTube-un vaxtı sayılmır).
 - Bu gün pəncərəni neçə dəfə bağladığın.
 - Bu gün neçə sorğudan istifadə etdiyin və sakit vaxtının nə zaman bitdiyi.
 - Hazırda hansı səhifə effektlərinin aktiv olduğu.

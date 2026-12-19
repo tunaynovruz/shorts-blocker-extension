@@ -27,15 +27,11 @@
         "src/lib/storage.js",
         "src/lib/i18n.js",
         "src/i18n/page.js",
-        "src/lib/questions.js",
         "src/lib/blocker.js",
-        "src/content/nudge.js",
-        "src/content/effects.js",
         "src/content/youtube.js"
       ],
       "css": [
-        "src/styles/blocker.css",
-        "src/styles/effects.css"
+        "src/styles/blocker.css"
       ],
       "run_at": "document_start"
     },

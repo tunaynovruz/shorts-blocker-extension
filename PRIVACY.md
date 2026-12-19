@@ -6,7 +6,7 @@ Shorts Blocker keeps everything in your browser.
 
 ## What is stored
 - Your settings: the language you chose, the times until which a site or the page effects are switched off, and a pending switch-off request (what and when).
-- Today's time: one total and one number for each site.
+- Today's time: one total and one number for each timed site (Instagram, Facebook, LinkedIn and X; YouTube is not timed).
 - How many times you dismissed the popup today.
 - How many questionnaires you used today, and when your safe time ends.
 - Which page effects are active now.

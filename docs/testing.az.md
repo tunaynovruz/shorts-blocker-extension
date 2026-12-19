@@ -20,17 +20,17 @@ Bunları sıra ilə et. Biri alınmasa, dayan və addımı qeyd et.
 
 1. **Xətasız yüklənir.** Əlavəni yüklə. Gözlənilən nəticə: kartda "Errors" düyməsi yoxdur, saytın Console-unda əlavədən xəta yoxdur.
 2. **Adi YouTube videosu.** `youtube.com/watch?v=...` ünvanında istənilən adi videonu aç. Gözlənilən nəticə: oynayır, səsi var. Heç nə bloklanmayıb.
-3. **Shorts bloklanıb.** `youtube.com/shorts/<istənilən id>` ünvanını aç. Gözlənilən nəticə: tam səhifəlik "Bloklanıb" mesajı, səs yoxdur. Ana səhifədə və axtarışda Shorts rəfi yoxdur.
+3. **Shorts bloklanıb.** `youtube.com/shorts/<istənilən id>` ünvanını aç. Gözlənilən nəticə: tam səhifəlik "Bloklanıb" mesajı, səs yoxdur. Ana səhifədə, axtarışda və video yan panelində Shorts rəfi yoxdur.
 4. **Instagram.** `/reels/` səhifəsini aç və ana lentə bax. Gözlənilən nəticə: Reels-də "Bloklanıb", videoların yerində "Video bloklanıb" qutuları. Şəkillər və mətn qalır.
 5. **Facebook.** `facebook.com/watch` və ana lenti aç. Gözlənilən nəticə: Watch-da "Bloklanıb", videolarda "Video bloklanıb".
 6. **LinkedIn.** Lenti aç. Gözlənilən nəticə: video postlarda "Video bloklanıb" görünür. Mətn və şəkillər qalır.
 7. **X.** Ana lenti aç. Gözlənilən nəticə: video postlarda "Video bloklanıb" görünür. Tvitin mətni qalır.
 8. **Mesajlar hələ işləyir.** Hər saytda söhbət aç və mümkünsə video göndər və ya oynat. Gözlənilən nəticə: mesajlardakı videolar oynayır, yaza və göndərə bilirsən.
-9. **Bir dəqiqədən sonra pəncərə.** Lentdə (YouTube video səhifəsində yox) tab aktiv halda təxminən bir dəqiqə qal. Gözlənilən nəticə: "İşinə qayıt" pəncərəsi açılır. Orada bu günün vaxtı və **Çıx**, **Bağla**, **3 dəqiqə qazan** düymələri var.
+9. **Bir dəqiqədən sonra pəncərə.** Instagram, Facebook, LinkedIn və ya X lentində (YouTube-da yox) tab aktiv halda təxminən bir dəqiqə qal. Gözlənilən nəticə: "İşinə qayıt" pəncərəsi açılır. Orada bu günün vaxtı və **Çıx**, **Bağla**, **3 dəqiqə qazan** düymələri var.
 10. **Bağlamaq effekt verir.** **Bağla** düyməsinə bas. Gözlənilən nəticə: lentdə bir səhifə effekti başlayır.
 11. **Yazı effektləri dayandırır.** Mətn sahəsinə, məsələn şərh sahəsinə klik et və bir neçə söz yaz. Gözlənilən nəticə: yazarkən effektlər fasilə verir, mətnin qalır. Dayandıqdan sonra effektlər qayıdır.
 12. **Sorğu.** Növbəti pəncərədə **3 dəqiqə qazan** düyməsinə bas və 5 sualı bitir. Gözlənilən nəticə: 3 sakit dəqiqə, pəncərə və effekt yoxdur. Video bloklama davam edir.
-13. **YouTube video səhifəsində pəncərə yoxdur.** Adi videonu bir dəqiqədən çox oynat. Gözlənilən nəticə: pəncərə açılmır. Əlavənin menyusunda bu günün vaxtı artmır.
+13. **YouTube-da pəncərə və effekt yoxdur.** YouTube-da (ana səhifə və adi video) bir dəqiqədən çox qal. Gözlənilən nəticə: pəncərə açılmır, səhifə effekti yoxdur. Əlavənin menyusunda bu günün vaxtı artmır.
 14. **Yandırmaq asandır.** Menyuda hər saytın "Aktiv" göründüyünü və söndürmə düyməsinin olmadığını yoxla. Gözlənilən nəticə: yalnız vəziyyət və Parametrlər keçidi. (Tam söndürmə axını aşağıda "Söndürmə" bölməsindədir. 10 dəqiqədən çox çəkir.)
 
 ## Hər sayt üçün yoxlamalar
@@ -47,15 +47,15 @@ Bunları sıra ilə et. Biri alınmasa, dayan və addımı qeyd et.
 - **Əlavənin yenilənməsi:** tab açıq ikən əlavəni yenilə. Tab işləməyə davam edir və Console sakit qalır.
 
 ## YouTube
-Yalnız Shorts bloklanır. Adi videolar həmişəki kimi işləməlidir.
+Shorts rəfləri və elementləri ana səhifədə, axtarışda və videoların yanında gizlədilir. Shorts menyu keçidi hər yerdə gizlədilir. Shorts səhifələri bloklanır. Qalan hər şey həmişəki kimi işləməlidir. YouTube-da vaxt sayılmır, pəncərə açılmır və səhifə effekti yoxdur.
 - `youtube.com/shorts/<istənilən id>` ünvanında "Bloklanıb" görünür.
 - Kanalın Shorts tabı (`/@name/shorts`) "Bloklanıb" göstərir. Tabın özü kanal səhifəsində görünə bilər (uyğunlaşdırmaq üçün sabit ünvanı yoxdur), amma ona klik "Bloklanıb" göstərməli və Geri düyməsi işləməlidir.
-- Ana səhifə, axtarış və abunəliklər: Shorts rəfi yoxdur. Adi videolar yerindədir.
-- Axtarış nəticələri: tək Shorts nəticələri gizlədilir. Adi nəticələr qalır.
-- Video səhifəsinin yan paneli: "related" bölməsindəki Shorts gizlədilir.
-- Sol yan panel və kiçik yan panel: Shorts keçidi yoxdur.
+- Ana səhifə, axtarış nəticələri və video səhifəsinin əlaqəli siyahısı: Shorts rəfi və tək Shorts elementləri yoxdur. Adi videolar yerindədir.
+- Sol yan panel, kiçik yan panel və (mobil) aşağı panel: heç bir səhifədə Shorts keçidi yoxdur.
+- Abunəliklər və kanal səhifələri: Shorts elementləri gizlədilmir. Orada Shorts görünə bilər, amma birini açsan "Bloklanıb" görünür.
+- Ana səhifədən abunəliklərə keç və yeniləmədən geri qayıt. Shorts elementləri yalnız ana səhifədə, axtarışda və video səhifələrində gizlədilir.
 - Başqa interfeys dilini sına. Bloklama yenə işləməlidir.
-- Mobil (`m.youtube.com` və ya DevTools-da cihaz rejimi): aşağı paneldə və lentdə Shorts yoxdur.
+- Mobil (`m.youtube.com` və ya DevTools-da cihaz rejimi): aşağı paneldə və ana səhifə lentində Shorts yoxdur.
 - Shorts keçidinə baxandan sonra adi video oynat: səsi var.
 
 ## Instagram
@@ -101,7 +101,7 @@ Lent və post videoları `x.com` və `twitter.com` saytlarında bloklanır. X-d�
 - **Sakit vaxt:** bitirəndən sonra 3 dəqiqə pəncərə olmur. Bloklama davam edir və vaxt yenə sayılır.
 - **Limit:** bir gündə 3 sorğudan sonra pəncərə daha qazana bilməyəcəyini deyir. Əlavənin menyusunda "Qalan sorğu: 0" görünür.
 - **Söndürülmüş sayt:** onun vaxtı sayılmır və pəncərə açılmır (aşağıdakı söndürmə axını lazımdır).
-- **YouTube video səhifəsi:** `/watch` sayılmır və pəncərə açmır. Vaxtı çatmış pəncərə həmin səhifədən çıxana qədər gözləyir.
+- **YouTube:** YouTube-un heç bir səhifəsi sayılmır və pəncərə açmır, `/watch` da daxil.
 - **Gecə yarısı:** kompüterin saatını gecə yarısına az qalmış vaxta dəyiş və gözlə. Gecə yarısından sonra cəmlər və qalan sorğular sıfırlanır. Sonra saatı normala qaytar. Saatı dəyişmək günü sıfırlaya bilər.
 - **Saytın öz dialoqu açıq olanda:** saytın öz dialoqu açıqdırsa (məsələn, post və ya şəkil baxışı), pəncərə yenə üstdə görünür və istifadə oluna bilir. Tab düyməsi pəncərənin içində qalır.
 - **Brauzerin yenidən başladılması:** sakit vaxt ərzində Chrome-u yenidən başlat. Sakit vaxt və cəmlər hələ də düzgündür.

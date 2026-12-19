@@ -114,11 +114,8 @@
   }
 
   // ---------- heartbeat ----------
-  // A normal YouTube video page (www or m): no counting and no popup while it is open.
-  const isYouTubeWatchPage = () => siteId === 'youtube' && location.pathname === '/watch';
-
   const isActive = () =>
-    enabled === true && !isYouTubeWatchPage() && document.visibilityState === 'visible' && document.hasFocus() && !isBlockedPageShown();
+    enabled === true && document.visibilityState === 'visible' && document.hasFocus() && !isBlockedPageShown();
 
   function stopCounting() {
     if (!counting) return;
@@ -128,7 +125,7 @@
 
   async function pulse() {
     if (dead) return;
-    if (enabled === false || (ui && (isBlockedPageShown() || isYouTubeWatchPage()))) closeUi(false);
+    if (enabled === false || (ui && isBlockedPageShown())) closeUi(false);
     if (!isActive()) { stopCounting(); return; }
     if (busy) return;
     busy = true;

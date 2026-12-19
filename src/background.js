@@ -87,6 +87,7 @@ importScripts('/src/lib/lock.js', '/src/lib/storage.js', '/src/lib/timer.js', '/
   }
 
   const NEEDS_SITE = new Set(['sb:tick', 'sb:dismiss', 'sb:earn']);
+  const UNCOUNTED_SITE = 'youtube'; // never counted, even if a message claims it
 
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (!sender || sender.id !== chrome.runtime.id) return false;
@@ -102,7 +103,7 @@ importScripts('/src/lib/lock.js', '/src/lib/storage.js', '/src/lib/timer.js', '/
       return true;
     }
     if (!Object.hasOwn(handlers, msg.type)) return false;
-    if (NEEDS_SITE.has(msg.type) && !SB.SITES.includes(msg.site)) return false;
+    if (NEEDS_SITE.has(msg.type) && (!SB.SITES.includes(msg.site) || msg.site === UNCOUNTED_SITE)) return false;
 
     process(msg.type, msg).then(sendResponse, () => sendResponse(null));
     return true;

@@ -20,17 +20,17 @@ Do these in order. Stop and note the step if one fails.
 
 1. **Loads without errors.** Load the extension. Expected: no "Errors" button on the card, and no extension errors in a site's Console.
 2. **Normal YouTube video.** Open any normal video at `youtube.com/watch?v=...`. Expected: it plays, with sound. Nothing is blocked.
-3. **Shorts blocked.** Open `youtube.com/shorts/<any id>`. Expected: full-page "Blocked" message with no sound. Home and search have no Shorts shelf.
+3. **Shorts blocked.** Open `youtube.com/shorts/<any id>`. Expected: full-page "Blocked" message with no sound. Home, search and the video sidebar have no Shorts shelf.
 4. **Instagram.** Open `/reels/` and look at the home feed. Expected: "Blocked" on Reels, and "Video blocked" boxes on videos. Photos and text stay.
 5. **Facebook.** Open `facebook.com/watch` and the home feed. Expected: "Blocked" on Watch, "Video blocked" on videos.
 6. **LinkedIn.** Open the feed. Expected: video posts show "Video blocked". Text and images stay.
 7. **X.** Open the home timeline. Expected: video posts show "Video blocked". Tweet text stays.
 8. **Messages still work.** Open a chat on each site and send or play a video if you can. Expected: videos in messages play, and you can type and send.
-9. **Popup after one minute.** Stay on a feed (not a YouTube video page) for about one minute with the tab in focus. Expected: the "Go back to work" popup appears. It shows today's time and the buttons Leave, Dismiss and Earn 3 minutes.
+9. **Popup after one minute.** Stay on a feed on Instagram, Facebook, LinkedIn or X (not YouTube) for about one minute with the tab in focus. Expected: the "Go back to work" popup appears. It shows today's time and the buttons Leave, Dismiss and Earn 3 minutes.
 10. **Dismiss gives an effect.** Click **Dismiss**. Expected: one page effect starts on the feed.
 11. **Typing pauses effects.** Click a text box, such as a comment box, and type a few words. Expected: effects pause while you type, and your text stays. They return after you stop.
 12. **Questionnaire.** At the next popup click **Earn 3 minutes** and finish the 5 questions. Expected: 3 quiet minutes with no popup and no effects. Video blocking stays on.
-13. **No popup on a YouTube video page.** Play a normal video for over a minute. Expected: no popup. Today's time in the extension popup does not grow.
+13. **No popup or effects on YouTube.** Stay on YouTube (home page and a normal video) for over a minute. Expected: no popup and no page effects. Today's time in the extension popup does not grow.
 14. **Switching on is easy.** In the menu, check each site shows "On" and has no off switch. Expected: only status and a Settings link. (The full off flow is in "Switching off", below. It takes over 10 minutes.)
 
 ## Checks for every site
@@ -47,15 +47,15 @@ Do these in order. Stop and note the step if one fails.
 - **Extension reload:** reload the extension while a tab is open. The tab keeps working and the Console stays quiet.
 
 ## YouTube
-Only Shorts are blocked. Normal videos must work as usual.
+Shorts shelves and items are hidden on the home page, in search and beside videos. The Shorts menu link is hidden everywhere. Shorts pages are blocked. Everything else must work as usual. YouTube has no time counting, no popup and no page effects.
 - `youtube.com/shorts/<any id>` shows "Blocked".
 - A channel's Shorts tab (`/@name/shorts`) shows "Blocked". The tab itself may stay visible on the channel page (it has no stable address to match), but clicking it must show "Blocked" and Back must work.
-- Home, search and subscriptions: no Shorts shelf. Normal videos are still there.
-- Search results: single Shorts results are hidden. Normal results stay.
-- Watch page sidebar: Shorts in "related" are hidden.
-- Left sidebar and the small sidebar: no Shorts link.
+- Home page, search results and the watch page's related list: no Shorts shelf and no single Shorts items. Normal videos are still there.
+- Left sidebar, the small sidebar and (mobile) the bottom bar: no Shorts link on any page.
+- Subscriptions and channel pages: Shorts items are not hidden. Shorts may show there, but opening one shows "Blocked".
+- Go from the home page to subscriptions and back, without a reload. Shorts items are hidden only on home, search and watch pages.
 - Try another interface language. Blocking must still work.
-- Mobile (`m.youtube.com`, or device mode in DevTools): no Shorts in the bottom bar or feed.
+- Mobile (`m.youtube.com`, or device mode in DevTools): no Shorts in the bottom bar or home feed.
 - Play a normal video after visiting a Shorts link: it has sound.
 
 ## Instagram
@@ -101,7 +101,7 @@ Timeline and post videos are blocked on `x.com` and `twitter.com`. X has no stor
 - **Safe time:** after you finish, there are 3 minutes with no popup. Blocking stays on and time still counts.
 - **Limit:** after 3 questionnaires in one day, the popup says you cannot earn more. The extension popup shows "Questionnaires left: 0".
 - **Site switched off:** its time does not count and it gets no popup (needs the off flow below).
-- **YouTube video page:** `/watch` is not counted and gets no popup. A popup that was due waits until you leave that page.
+- **YouTube:** no page on YouTube is counted or gets a popup, not even `/watch`.
 - **Midnight:** change the computer clock to just before midnight and wait. After midnight the totals and questionnaires left reset. Set the clock back to normal afterward. Moving the clock may reset the day.
 - **Popup over a site's own window:** if the site has its own dialog open (for example a post or photo viewer), the popup still shows on top and can be used. Pressing Tab stays inside the popup.
 - **Browser restart:** restart Chrome during safe time. Safe time and totals are still right.

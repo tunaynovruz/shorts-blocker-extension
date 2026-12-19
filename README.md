@@ -7,7 +7,7 @@ A Chrome extension that blocks short videos, feed videos and stories. It also co
 It adds friction. It is not a lock. Switching it off is slow on purpose, but anyone can disable or remove it at `chrome://extensions` at any time.
 
 ## What it blocks
-- **YouTube:** Shorts only.
+- **YouTube:** Shorts only. They are hidden on the home page, in search and beside videos, the Shorts menu link is hidden everywhere, and Shorts pages are blocked. Nothing else on YouTube is touched.
 - **Instagram:** videos, Reels and Stories.
 - **Facebook:** videos, Reels, Watch and Stories.
 - **LinkedIn:** videos.
@@ -17,10 +17,10 @@ A blocked page shows a "Blocked" message. A blocked video in a feed shows a smal
 
 Videos in private messages stay viewable.
 
-Normal YouTube videos are not blocked. They are not counted and they are never interrupted.
+Normal YouTube videos are not blocked. YouTube has no time counting, no popup and no page effects.
 
 ## The reminder after each minute
-The extension counts the time you spend on the five sites. It counts only while a tab is visible and in focus. There is one total for the day, shared by all five sites. The total starts again at midnight (your local time).
+The extension counts the time you spend on Instagram, Facebook, LinkedIn and X. It counts only while a tab is visible and in focus. There is one total for the day, shared by these four sites. The total starts again at midnight (your local time).
 
 After every minute of counted time, a popup shows:
 - today's total time,
@@ -44,11 +44,11 @@ If you finish, you get 3 safe minutes. During safe minutes there are no popups a
 You can do this 3 times a day, so 9 safe minutes at most.
 
 ## Page effects (please read before you install)
-This extension deliberately messes with the feeds of the five sites when you keep scrolling. This is the main idea. It is meant to be annoying. It is also safe and reversible.
+This extension deliberately messes with the feeds of Instagram, Facebook, LinkedIn and X when you keep scrolling. This is the main idea. It is meant to be annoying. It is also safe and reversible.
 
 **When effects start**
 - When you dismiss the popup, one random effect starts. The next dismissal replaces it with another one.
-- After 10 minutes in one day (all five sites together), two effects run at once. After that, one more effect is added for every extra 5 minutes, up to four.
+- After 10 minutes in one day (all four sites together), two effects run at once. After that, one more effect is added for every extra 5 minutes, up to four.
 
 **The effects**
 - **rotate:** images turn by a fixed random angle.
@@ -122,6 +122,7 @@ It asks for nothing else. No tabs, history, cookies or web requests. It makes no
 - This is friction, not a lock. You can disable or remove it at `chrome://extensions`.
 - Sites change their pages often. Blocking can break and need a fix. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - On a YouTube channel page, the Shorts tab stays visible. If you click it, the page shows "Blocked".
+- Shorts may still appear on YouTube subscriptions and channel pages. If you open one, the page shows "Blocked".
 - If you change the computer clock, the day may reset.
 - The logged-in pages of each site still need wider testing.
 

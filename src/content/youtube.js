@@ -1,6 +1,4 @@
-// YouTube: block Shorts only. Matches hrefs and element names, never visible text.
-try { globalThis.SB.nudge.start('youtube'); } catch (e) { /* the blocker must work without the nudge */ }
-try { globalThis.SB.effects.start('youtube'); } catch (e) { /* the blocker must work without effects */ }
+// YouTube: hide Shorts on home, search and watch pages, and block Shorts pages. Matches hrefs and element names, never visible text.
 (() => {
   const SB = globalThis.SB;
   const SHORTS_LINK = 'a[href*="/shorts/"]';
@@ -12,7 +10,7 @@ try { globalThis.SB.effects.start('youtube'); } catch (e) { /* the blocker must 
     return path === '/shorts' || path.startsWith('/shorts/') || CHANNEL_SHORTS.test(path);
   }
 
-  // Each item is a small leaf (one video, one shelf, one link, one tab), so :has()
+  // Each item is a small leaf (one video, one shelf, one link), so :has()
   // can never hide a whole section that also holds normal videos.
   const ITEMS = [
     'ytd-video-renderer', 'ytd-compact-video-renderer', 'ytd-grid-video-renderer',
@@ -20,8 +18,21 @@ try { globalThis.SB.effects.start('youtube'); } catch (e) { /* the blocker must 
     'ytm-video-with-context-renderer', 'ytm-compact-video-renderer', 'ytm-rich-item-renderer',
   ].map((tag) => `${tag}:has(${SHORTS_LINK})`);
 
+  // Home, search results and the watch page (related list).
+  const PAGES = new Set(['/', '/results', '/watch']);
+
+  // Shorts links in the sidebar, mini sidebar and mobile bottom bar: hidden on every page.
   const hideSelectors = [
-    // Shelves (home, search, subscriptions, channel home)
+    // Sidebar, mini sidebar, mobile bottom bar
+    'ytd-guide-entry-renderer:has(a[href^="/shorts"])',
+    'ytd-mini-guide-entry-renderer:has(a[href^="/shorts"])',
+    'ytm-pivot-bar-item-renderer:has(a[href^="/shorts"])',
+    'ytm-pivot-bar-item-renderer:has(.pivot-shorts)',
+  ];
+
+  // Shelves and Shorts items: hidden only on the pages shouldHide allows.
+  const pageHideSelectors = [
+    // Shelves
     'ytd-reel-shelf-renderer',
     'ytm-reel-shelf-renderer',
     'ytd-rich-shelf-renderer[is-shorts]',
@@ -34,15 +45,6 @@ try { globalThis.SB.effects.start('youtube'); } catch (e) { /* the blocker must 
     'ytd-reel-item-renderer',
     'ytm-reel-item-renderer',
     ...ITEMS,
-    // Sidebar, mini sidebar, mobile bottom bar
-    'ytd-guide-entry-renderer:has(a[href^="/shorts"])',
-    'ytd-mini-guide-entry-renderer:has(a[href^="/shorts"])',
-    'ytm-pivot-bar-item-renderer:has(a[href^="/shorts"])',
-    'ytm-pivot-bar-item-renderer:has(.pivot-shorts)',
-    // Old-style channel tab with a link. The current tab (<yt-tab-shape>) has no href
-    // or other stable attribute, only a translated title, so it cannot be hidden
-    // without matching text. Clicking it opens /@name/shorts, which is blocked.
-    'tp-yt-paper-tab:has(a[href$="/shorts"])',
   ];
 
   SB.blocker.start({
@@ -50,6 +52,8 @@ try { globalThis.SB.effects.start('youtube'); } catch (e) { /* the blocker must 
     homeUrl: location.origin + '/',
     isBlockedPage,
     hideSelectors,
+    pageHideSelectors,
+    shouldHide: (url) => PAGES.has(url.pathname),
     blockVideos: false,
     navEvents: ['yt-navigate-finish'],
   });

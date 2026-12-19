@@ -1,6 +1,9 @@
 // Shared blocker. Site files call SB.blocker.start(config).
 // config: { id, homeUrl, isBlockedPage(url), hideSelectors[], blockVideos,
-//           isExempt?(el), getVideoContainer?(video), videoSelectors?[], navEvents?[] }
+//           isExempt?(el), getVideoContainer?(video), videoSelectors?[], navEvents?[],
+//           pageHideSelectors?[], shouldHide?(url) }
+// hideSelectors always apply. pageHideSelectors apply only while shouldHide(url) is true
+// for the current URL (they never apply without shouldHide).
 // We only add our own elements and attributes. We never remove or move the site's.
 (() => {
   const SB = (globalThis.SB ??= {});
@@ -16,8 +19,11 @@
   const isMedia = (el) => el && (el.localName === 'video' || el.localName === 'audio');
 
   function start(config) {
+    const pageSelectors = config.pageHideSelectors || [];
     let enabled = false;
     let style = null;
+    let pageStyle = null;  // only when config.pageHideSelectors is non-empty
+    let hiding = false;
     let overlay = null;
     let observer = null;
     let href = '';
@@ -52,14 +58,32 @@
     }
 
     // ---------- hiding by CSS ----------
+    // One rule per selector: one invalid selector cannot break the others.
+    function makeStyle(selectors) {
+      const el = document.createElement('style');
+      el.setAttribute('data-sb', 'style');
+      el.textContent = selectors.map((s) => `${s}{display:none !important}`).join('\n');
+      return el;
+    }
+
     function addStyle() {
-      if (style && style.isConnected) return;
-      style = document.createElement('style');
-      style.setAttribute('data-sb', 'style');
-      // One rule per selector: one invalid selector cannot break the others.
-      style.textContent = config.hideSelectors
-        .map((s) => `${s}{display:none !important}`).join('\n');
-      document.documentElement.appendChild(style);
+      if (!style || !style.isConnected) {
+        style = makeStyle(config.hideSelectors);
+        document.documentElement.appendChild(style);
+      }
+      if (pageSelectors.length && (!pageStyle || !pageStyle.isConnected)) {
+        pageStyle = makeStyle(pageSelectors);
+        pageStyle.media = hiding ? '' : 'not all';
+        document.documentElement.appendChild(pageStyle);
+      }
+    }
+
+    // Turn pageHideSelectors on or off for the current URL without recreating the style.
+    function applyHiding(url) {
+      hiding = !!config.shouldHide && safe(() => !!config.shouldHide(url), false);
+      if (!pageStyle) return;
+      if (hiding) pageStyle.removeAttribute('media');
+      else pageStyle.media = 'not all';
     }
 
     // ---------- videos ----------
@@ -320,6 +344,7 @@
     function checkUrl() {
       if (location.href === href) return false;
       href = location.href;
+      applyHiding(safe(() => new URL(href), null));
       const now = safe(() => !!config.isBlockedPage(new URL(href)), false);
       if (now) {
         pageBlocked = true;
@@ -441,6 +466,8 @@
       pending.clear();
       fullScan = false;
       if (style) { style.remove(); style = null; }
+      if (pageStyle) { pageStyle.remove(); pageStyle = null; }
+      hiding = false;
       for (const item of [...blocked.keys()]) unblockItem(item);
       for (const [container, holder] of holders) {
         container.removeAttribute('data-sb-hidden');
